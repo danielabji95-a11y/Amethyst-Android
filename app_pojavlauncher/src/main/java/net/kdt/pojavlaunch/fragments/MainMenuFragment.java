@@ -56,11 +56,16 @@ public class MainMenuFragment extends Fragment {
 
     private static final String PREF_WALLPAPER = "launcher_wallpaper";
     private static final int[] WALLPAPER_RES = {
-            R.drawable.wallpaper_bg, R.drawable.wallpaper_sunset,
-            R.drawable.wallpaper_snow, R.drawable.wallpaper_cave
+            R.drawable.uni_wall_1, R.drawable.uni_wall_2, R.drawable.uni_wall_3,
+            R.drawable.uni_wall_4, R.drawable.uni_wall_5, R.drawable.uni_wall_6
+    };
+    private static final int[] WALLPAPER_THUMBS = {
+            R.drawable.uni_wall_1_thumb, R.drawable.uni_wall_2_thumb, R.drawable.uni_wall_3_thumb,
+            R.drawable.uni_wall_4_thumb, R.drawable.uni_wall_5_thumb, R.drawable.uni_wall_6_thumb
     };
     private static final String[] WALLPAPER_NAMES = {
-            "Floresta noturna", "Pôr do sol", "Aurora na neve", "Caverna", "Escolher da galeria..."
+            "Ilha ao amanhecer", "Noite com lanternas", "Aurora na neve",
+            "Deserto ao pôr do sol", "Nether", "Cristais"
     };
 
     private mcVersionSpinner mVersionSpinner;
@@ -200,18 +205,78 @@ public class MainMenuFragment extends Fragment {
     }
 
     private void showWallpaperDialog() {
-        new AlertDialog.Builder(requireContext())
+        final Context ctx = requireContext();
+        final float d = getResources().getDisplayMetrics().density;
+        final AlertDialog[] holder = new AlertDialog[1];
+
+        android.widget.HorizontalScrollView scroll = new android.widget.HorizontalScrollView(ctx);
+        scroll.setHorizontalScrollBarEnabled(false);
+        android.widget.LinearLayout row = new android.widget.LinearLayout(ctx);
+        row.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+        int pad = (int) (14 * d);
+        row.setPadding(pad, pad, pad, pad);
+        scroll.addView(row);
+
+        for (int i = 0; i < WALLPAPER_RES.length; i++) {
+            final int index = i;
+            android.widget.FrameLayout tile = new android.widget.FrameLayout(ctx);
+            android.widget.LinearLayout.LayoutParams lp =
+                    new android.widget.LinearLayout.LayoutParams((int) (184 * d), (int) (88 * d));
+            lp.setMarginEnd((int) (10 * d));
+            tile.setLayoutParams(lp);
+            tile.setBackgroundResource(R.drawable.bg_thumb);
+            tile.setClipToOutline(true);
+
+            ImageView image = new ImageView(ctx);
+            image.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            image.setImageResource(WALLPAPER_THUMBS[i]);
+            tile.addView(image, new android.widget.FrameLayout.LayoutParams(
+                    android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+                    android.widget.FrameLayout.LayoutParams.MATCH_PARENT));
+
+            TextView label = new TextView(ctx);
+            label.setText(WALLPAPER_NAMES[i]);
+            label.setTextColor(0xFFFFFFFF);
+            label.setTextSize(12);
+            label.setShadowLayer(4f, 0f, 1f, 0xCC000000);
+            label.setPadding((int) (10 * d), 0, (int) (10 * d), (int) (8 * d));
+            android.widget.FrameLayout.LayoutParams llp = new android.widget.FrameLayout.LayoutParams(
+                    android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+                    android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+                    android.view.Gravity.BOTTOM | android.view.Gravity.START);
+            tile.addView(label, llp);
+
+            tile.setOnClickListener(v -> {
+                LauncherPreferences.DEFAULT_PREF.edit()
+                        .putString(PREF_WALLPAPER, String.valueOf(index)).apply();
+                applyWallpaper();
+                if (holder[0] != null) holder[0].dismiss();
+            });
+            row.addView(tile);
+        }
+
+        TextView gallery = new TextView(ctx);
+        gallery.setText("Escolher da galeria");
+        gallery.setTextColor(0xFFE5E7EB);
+        gallery.setTextSize(13);
+        gallery.setGravity(android.view.Gravity.CENTER);
+        gallery.setBackgroundResource(R.drawable.bg_field);
+        gallery.setLayoutParams(new android.widget.LinearLayout.LayoutParams((int) (140 * d), (int) (88 * d)));
+        gallery.setOnClickListener(v -> {
+            if (holder[0] != null) holder[0].dismiss();
+            mPickWallpaper.launch("image/*");
+        });
+        row.addView(gallery);
+
+        holder[0] = new AlertDialog.Builder(ctx)
                 .setTitle("Papel de parede")
-                .setItems(WALLPAPER_NAMES, (dialog, which) -> {
-                    if (which < WALLPAPER_RES.length) {
-                        LauncherPreferences.DEFAULT_PREF.edit()
-                                .putString(PREF_WALLPAPER, String.valueOf(which)).apply();
-                        applyWallpaper();
-                    } else {
-                        mPickWallpaper.launch("image/*");
-                    }
-                })
-                .show();
+                .setView(scroll)
+                .setNegativeButton("Fechar", null)
+                .create();
+        holder[0].show();
+        if (holder[0].getWindow() != null) {
+            holder[0].getWindow().setBackgroundDrawableResource(R.drawable.bg_popup_menu);
+        }
     }
 
     /** Copia a imagem escolhida na galeria (reduzida) para dentro do app. */

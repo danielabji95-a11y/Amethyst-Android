@@ -126,7 +126,11 @@ public class mcVersionSpinner extends ExtendedTextView {
                     mPopupWindow.dismiss();
                     return;
                 }
-                mPopupWindow.showAsDropDown(mcVersionSpinner.this, 0, offset);
+                float density = getResources().getDisplayMetrics().density;
+                int gap = (int) (6 * density);
+                // abre como um menu acima do seletor, ao lado direito da tela
+                mPopupWindow.showAsDropDown(mcVersionSpinner.this, 0,
+                        -(mPopupWindow.getHeight() + getHeight() + gap));
                 // Post() is required for the layout inflation phase
                 post(() -> mListView.setSelection(mSelectedIndex));
             }
@@ -158,7 +162,12 @@ public class mcVersionSpinner extends ExtendedTextView {
             }
         });
 
-        mPopupWindow = new PopupWindow(mListView, MATCH_PARENT, getContext().getResources().getDimensionPixelOffset(R.dimen._184sdp));
+        float density = getResources().getDisplayMetrics().density;
+        mListView.setBackgroundResource(R.drawable.bg_popup_menu);
+        mListView.setClipToOutline(true);
+        mListView.setPadding(0, (int) (6 * density), 0, (int) (6 * density));
+        mListView.setClipToPadding(false);
+        mPopupWindow = new PopupWindow(mListView, Math.max(getWidth(), (int) (280 * density)), (int) (210 * density));
         mPopupWindow.setElevation(5);
         mPopupWindow.setClippingEnabled(false);
 
@@ -176,7 +185,7 @@ public class mcVersionSpinner extends ExtendedTextView {
 
         // Custom animation, nice slide in
         if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.M){
-            mPopupAnimation = new Slide(Gravity.BOTTOM);
+            mPopupAnimation = new Slide(Gravity.END);
             mPopupWindow.setEnterTransition((Transition) mPopupAnimation);
             mPopupWindow.setExitTransition((Transition) mPopupAnimation);
         }

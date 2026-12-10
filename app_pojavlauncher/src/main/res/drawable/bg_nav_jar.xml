@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_side_item" />
+    <item
+        android:drawable="@drawable/ic_nav_jar"
+        android:width="22dp"
+        android:height="22dp"
+        android:gravity="center_vertical|start"
+        android:left="12dp" />
+</layer-list>

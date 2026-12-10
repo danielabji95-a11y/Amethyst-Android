@@ -487,20 +487,15 @@ public class LauncherActivity extends BaseActivity {
     }
 
     /** Stuff all the view boilerplate here */
-    /** Na tela inicial o conteudo ocupa a tela toda; nas outras telas ele fica abaixo da barra de conta. */
+    /** Na tela inicial o conteudo ocupa a tela toda; nas outras telas ganha uma barra de topo cinza para a conta. */
     private void updateHomeLayout(boolean home) {
         if (mFragmentView == null || mAccountSpinner == null) return;
-        android.view.ViewGroup.LayoutParams raw = mFragmentView.getLayoutParams();
         android.view.ViewGroup.LayoutParams barRaw = mAccountSpinner.getLayoutParams();
-        if (!(raw instanceof ConstraintLayout.LayoutParams)
-                || !(barRaw instanceof android.view.ViewGroup.MarginLayoutParams)) return;
-        ConstraintLayout.LayoutParams lp = (ConstraintLayout.LayoutParams) raw;
+        if (!(barRaw instanceof android.view.ViewGroup.MarginLayoutParams)) return;
         android.view.ViewGroup.MarginLayoutParams bar = (android.view.ViewGroup.MarginLayoutParams) barRaw;
-        int wanted = home ? 0 : bar.topMargin * 2 + bar.height;
-        if (lp.topMargin != wanted) {
-            lp.topMargin = wanted;
-            mFragmentView.setLayoutParams(lp);
-        }
+        int space = home ? 0 : bar.topMargin * 2 + bar.height;
+        mFragmentView.setPadding(0, space, 0, 0);
+        mFragmentView.setBackgroundColor(home ? android.graphics.Color.TRANSPARENT : 0xFF18181B);
     }
 
     private void bindViews(){
