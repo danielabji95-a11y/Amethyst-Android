@@ -26,6 +26,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.FragmentContainerView;
 import androidx.fragment.app.FragmentManager;
 
@@ -140,6 +141,7 @@ public class LauncherActivity extends BaseActivity {
         public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
             mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(), f instanceof MainMenuFragment
                     ? R.drawable.ic_menu_settings : R.drawable.ic_menu_home));
+            updateHomeLayout(f instanceof MainMenuFragment);
         }
     };
 
@@ -326,6 +328,8 @@ public class LauncherActivity extends BaseActivity {
         );
         getWindow().setBackgroundDrawable(null);
         bindViews();
+        mAccountSpinner.setBackgroundResource(R.drawable.bg_account_chip);
+        mAccountSpinner.setClipToOutline(true);
         checkNotificationPermission();
         mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         ProgressKeeper.addTaskCountListener(mDoubleLaunchPreventionListener);
@@ -483,6 +487,22 @@ public class LauncherActivity extends BaseActivity {
     }
 
     /** Stuff all the view boilerplate here */
+    /** Na tela inicial o conteudo ocupa a tela toda; nas outras telas ele fica abaixo da barra de conta. */
+    private void updateHomeLayout(boolean home) {
+        if (mFragmentView == null || mAccountSpinner == null) return;
+        android.view.ViewGroup.LayoutParams raw = mFragmentView.getLayoutParams();
+        android.view.ViewGroup.LayoutParams barRaw = mAccountSpinner.getLayoutParams();
+        if (!(raw instanceof ConstraintLayout.LayoutParams)
+                || !(barRaw instanceof android.view.ViewGroup.MarginLayoutParams)) return;
+        ConstraintLayout.LayoutParams lp = (ConstraintLayout.LayoutParams) raw;
+        android.view.ViewGroup.MarginLayoutParams bar = (android.view.ViewGroup.MarginLayoutParams) barRaw;
+        int wanted = home ? 0 : bar.topMargin * 2 + bar.height;
+        if (lp.topMargin != wanted) {
+            lp.topMargin = wanted;
+            mFragmentView.setLayoutParams(lp);
+        }
+    }
+
     private void bindViews(){
         mFragmentView = findViewById(R.id.container_fragment);
         mSettingsButton = findViewById(R.id.setting_button);

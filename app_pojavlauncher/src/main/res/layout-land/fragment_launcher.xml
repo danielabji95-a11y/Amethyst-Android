@@ -9,7 +9,7 @@
     android:orientation="vertical"
     android:background="@color/background_app">
 
-    <!-- Papel de parede + camada escura pra leitura -->
+    <!-- Papel de parede (troca pelo botao de imagem) + camada escura leve -->
     <ImageView
         android:id="@+id/bg_wallpaper"
         android:layout_width="0dp"
@@ -32,7 +32,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Divisoria entre a area central e o painel de jogar -->
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/panel_guideline"
         android:layout_width="0dp"
@@ -40,16 +39,31 @@
         android:orientation="vertical"
         app:layout_constraintGuide_percent="0.64" />
 
-    <!-- Barra lateral so com icones -->
+    <!-- Botao de trocar o papel de parede (ao lado do botao de configuracoes) -->
+    <ImageButton
+        android:id="@+id/wallpaper_button"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="60dp"
+        android:padding="9dp"
+        android:scaleType="fitCenter"
+        android:background="@drawable/bg_round_button"
+        android:src="@drawable/ic_nav_image"
+        android:contentDescription="Papel de parede"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Barra lateral de icones -->
     <ScrollView
         android:id="@+id/side_bar"
-        android:layout_width="56dp"
+        android:layout_width="52dp"
         android:layout_height="0dp"
         android:layout_marginStart="12dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="8dp"
-        android:paddingTop="4dp"
-        android:paddingBottom="4dp"
+        android:layout_marginTop="56dp"
+        android:layout_marginBottom="12dp"
+        android:paddingTop="3dp"
+        android:paddingBottom="3dp"
         android:scrollbars="none"
         android:background="@drawable/bg_menu_panel"
         app:layout_constraintTop_toTopOf="parent"
@@ -65,108 +79,115 @@
             <Button
                 android:id="@+id/news_button"
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
+                android:layout_height="40dp"
                 android:layout_marginStart="6dp"
                 android:layout_marginEnd="6dp"
-                android:layout_marginTop="2dp"
-                android:layout_marginBottom="2dp"
+                android:layout_marginTop="3dp"
+                android:layout_marginBottom="3dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
                 android:padding="0dp"
                 android:gravity="center"
+                android:stateListAnimator="@null"
+                android:elevation="0dp"
                 android:background="@drawable/bg_side_item"
-                android:drawableStart="@drawable/ic_side_news"
+                android:drawableStart="@drawable/ic_nav_guide"
                 android:contentDescription="@string/mcl_tab_wiki" />
-
             <Button
                 android:id="@+id/discord_button"
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
+                android:layout_height="40dp"
                 android:layout_marginStart="6dp"
                 android:layout_marginEnd="6dp"
-                android:layout_marginTop="2dp"
-                android:layout_marginBottom="2dp"
+                android:layout_marginTop="3dp"
+                android:layout_marginBottom="3dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
                 android:padding="0dp"
                 android:gravity="center"
+                android:stateListAnimator="@null"
+                android:elevation="0dp"
                 android:background="@drawable/bg_side_item"
-                android:drawableStart="@drawable/ic_side_discord"
+                android:drawableStart="@drawable/ic_nav_community"
                 android:contentDescription="@string/mcl_button_discord" />
-
             <Button
                 android:id="@+id/custom_control_button"
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
+                android:layout_height="40dp"
                 android:layout_marginStart="6dp"
                 android:layout_marginEnd="6dp"
-                android:layout_marginTop="2dp"
-                android:layout_marginBottom="2dp"
+                android:layout_marginTop="3dp"
+                android:layout_marginBottom="3dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
                 android:padding="0dp"
                 android:gravity="center"
+                android:stateListAnimator="@null"
+                android:elevation="0dp"
                 android:background="@drawable/bg_side_item"
-                android:drawableStart="@drawable/ic_side_controls"
+                android:drawableStart="@drawable/ic_nav_gamepad"
                 android:contentDescription="@string/mcl_option_customcontrol" />
-
             <Button
                 android:id="@+id/install_jar_button"
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
+                android:layout_height="40dp"
                 android:layout_marginStart="6dp"
                 android:layout_marginEnd="6dp"
-                android:layout_marginTop="2dp"
-                android:layout_marginBottom="2dp"
+                android:layout_marginTop="3dp"
+                android:layout_marginBottom="3dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
                 android:padding="0dp"
                 android:gravity="center"
+                android:stateListAnimator="@null"
+                android:elevation="0dp"
                 android:background="@drawable/bg_side_item"
-                android:drawableStart="@drawable/ic_side_jar"
+                android:drawableStart="@drawable/ic_nav_jar"
                 android:contentDescription="@string/main_install_jar_file" />
-
             <Button
                 android:id="@+id/share_logs_button"
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
+                android:layout_height="40dp"
                 android:layout_marginStart="6dp"
                 android:layout_marginEnd="6dp"
-                android:layout_marginTop="2dp"
-                android:layout_marginBottom="2dp"
+                android:layout_marginTop="3dp"
+                android:layout_marginBottom="3dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
                 android:padding="0dp"
                 android:gravity="center"
+                android:stateListAnimator="@null"
+                android:elevation="0dp"
                 android:background="@drawable/bg_side_item"
-                android:drawableStart="@drawable/ic_side_share"
+                android:drawableStart="@drawable/ic_nav_share"
                 android:contentDescription="@string/main_share_logs" />
-
             <Button
                 android:id="@+id/open_files_button"
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
+                android:layout_height="40dp"
                 android:layout_marginStart="6dp"
                 android:layout_marginEnd="6dp"
-                android:layout_marginTop="2dp"
-                android:layout_marginBottom="2dp"
+                android:layout_marginTop="3dp"
+                android:layout_marginBottom="3dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
                 android:padding="0dp"
                 android:gravity="center"
+                android:stateListAnimator="@null"
+                android:elevation="0dp"
                 android:background="@drawable/bg_side_item"
-                android:drawableStart="@drawable/ic_side_folder"
+                android:drawableStart="@drawable/ic_nav_folder"
                 android:contentDescription="@string/mcl_button_open_directory" />
         </LinearLayout>
     </ScrollView>
 
-    <!-- Saudacao no topo -->
+    <!-- Saudacao -->
     <TextView
         android:id="@+id/hero_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"
-        android:layout_marginTop="18dp"
+        android:layout_marginTop="56dp"
         android:text="Bem-vindo"
         android:textColor="@color/primary_text"
         android:textSize="28sp"
@@ -193,6 +214,95 @@
         app:layout_constraintTop_toBottomOf="@id/hero_title"
         app:layout_constraintStart_toStartOf="@id/hero_title" />
 
+    <!-- Cards de baixo: conta ativa e novidades -->
+    <LinearLayout
+        android:id="@+id/cards_row"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="4dp"
+        android:layout_marginBottom="12dp"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/side_bar"
+        app:layout_constraintEnd_toStartOf="@id/panel_guideline">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:minHeight="60dp"
+            android:padding="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_menu_panel">
+
+            <ImageView
+                android:id="@+id/account_card_face"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:scaleType="fitCenter"
+                android:src="@android:drawable/sym_def_app_icon"
+                android:importantForAccessibility="no" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Conta ativa"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/account_card_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Nenhuma conta"
+                    android:textColor="@color/primary_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:minHeight="60dp"
+            android:padding="10dp"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:background="@drawable/bg_menu_panel">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Novidades"
+                android:textColor="@color/secondary_text"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/news_card_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Visual novo: barra lateral, fundo e saudação."
+                android:textColor="@color/primary_text"
+                android:textSize="13sp"
+                android:maxLines="2"
+                android:ellipsize="end" />
+        </LinearLayout>
+    </LinearLayout>
+
     <!-- Painel da direita: versao + jogar -->
     <View
         android:id="@+id/_background_display_view"
@@ -216,7 +326,7 @@
         android:layout_marginStart="24dp"
         android:layout_marginEnd="4dp"
         android:layout_marginBottom="10dp"
-        android:background="@android:color/transparent"
+        android:background="@drawable/bg_field"
         android:drawableEnd="@drawable/spinner_arrow"
         app:drawableEndPadding="@dimen/_1sdp"
         app:drawableEndSize="@dimen/_12sdp"
@@ -237,15 +347,28 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/mc_version_spinner" />
 
-    <com.kdt.mcgui.MineButton
+    <Button
         android:id="@+id/play_button"
         android:layout_width="0dp"
         android:layout_height="@dimen/_42sdp"
         android:layout_marginStart="24dp"
         android:layout_marginEnd="24dp"
         android:layout_marginBottom="24dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:gravity="center"
+        android:stateListAnimator="@null"
+        android:elevation="0dp"
+        android:background="@drawable/bg_play_button"
+        android:drawableStart="@drawable/ic_nav_play"
+        android:drawablePadding="8dp"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
         android:text="@string/main_play"
         android:textAllCaps="true"
+        android:textColor="#FFFFFF"
+        android:textSize="17sp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="@id/panel_guideline" />
